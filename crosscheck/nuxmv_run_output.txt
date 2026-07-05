@@ -1,0 +1,788 @@
+*** This is nuXmv 2.1.0 (compiled on Thu Nov 28 16:15:03 2024)
+*** Copyright (c) 2014-2024, Fondazione Bruno Kessler
+*** For more information on nuXmv see https://nuxmv.fbk.eu
+*** or email to <nuxmv@fbk.eu>.
+*** Please report bugs at Please report bugs to <nusmv-users@fbk.eu>
+*** (click on "Login Anonymously" to access)
+*** Alternatively write to <nuxmv@fbk.eu>.
+
+*** This version of nuXmv is linked to NuSMV 2.7.0.
+*** For more information on NuSMV see <http://nusmv.fbk.eu>
+*** or email to <nusmv-users@fbk.eu>.
+*** Copyright (C) 2010-2024, Fondazione Bruno Kessler
+
+*** This version of nuXmv is linked to the CUDD library version 2.4.1
+*** Copyright (c) 1995-2004, Regents of the University of Colorado
+
+*** This version of nuXmv is linked to the MiniSat SAT solver.
+*** See http://minisat.se/MiniSat.html
+*** Copyright (c) 2003-2006, Niklas Een, Niklas Sorensson
+*** Copyright (c) 2007-2010, Niklas Sorensson
+
+*** This version of nuXmv is linked to MathSAT
+*** Copyright (C) 2009-2019 by Fondazione Bruno Kessler
+*** Copyright (C) 2009-2019 by University of Trento and others
+*** See http://mathsat.fbk.eu
+
+-- specification AG holders <= 1  is true
+-- specification AG ((((phase = S0 | phase = S1) | phase = S2) | phase = S3) -> holders >= 1)  is true
+-- specification AG (fire = TR3b_commit -> receiver_valid)  is true
+-- specification AG ((phase = S0 & switch_needed) -> (en_TR1 | en_TR6))  is true
+-- specification AG !(protocol_owed & !any_protocol_enabled)  is true
+-- specification AG (phase != MRC -> EF phase = FB)  is true
+-- specification AG (EF phase = MRC)  is true
+-- specification AG (fire = TR3b_commit -> ((phase = S3 & record = pending) & ack = yes))  is true   
+-- specification  G ((hold_as = 1 &  X hold_as = 0) -> fire = TR3b_commit)  is true
+-- specification  G ((hold_ro = 1 &  X hold_ro = 0) -> fire = TR3b_commit)  is true
+-- specification  G ((hold_oc = 1 &  X hold_oc = 0) -> fire = TR3b_commit)  is true
+*** This is nuXmv 2.1.0 (compiled on Thu Nov 28 16:15:03 2024)
+*** Copyright (c) 2014-2024, Fondazione Bruno Kessler
+*** For more information on nuXmv see https://nuxmv.fbk.eu
+*** or email to <nuxmv@fbk.eu>.
+*** Please report bugs at Please report bugs to <nusmv-users@fbk.eu>
+*** (click on "Login Anonymously" to access)
+*** Alternatively write to <nuxmv@fbk.eu>.
+
+*** This version of nuXmv is linked to NuSMV 2.7.0.
+*** For more information on NuSMV see <http://nusmv.fbk.eu>
+*** or email to <nusmv-users@fbk.eu>.
+*** Copyright (C) 2010-2024, Fondazione Bruno Kessler
+
+*** This version of nuXmv is linked to the CUDD library version 2.4.1
+*** Copyright (c) 1995-2004, Regents of the University of Colorado
+
+*** This version of nuXmv is linked to the MiniSat SAT solver.
+*** See http://minisat.se/MiniSat.html
+*** Copyright (c) 2003-2006, Niklas Een, Niklas Sorensson
+*** Copyright (c) 2007-2010, Niklas Sorensson
+
+*** This version of nuXmv is linked to MathSAT
+*** Copyright (C) 2009-2019 by Fondazione Bruno Kessler
+*** Copyright (C) 2009-2019 by University of Trento and others
+*** See http://mathsat.fbk.eu
+
+-- specification AG holders <= 1  is true
+-- specification AG ((((phase = S0 | phase = S1) | phase = S2) | phase = S3) -> holders >= 1)  is true
+-- specification AG (fire = TR3b_commit -> receiver_valid)  is true
+-- specification AG ((phase = S0 & switch_needed) -> (en_TR1 | en_TR6))  is true
+-- specification AG !(protocol_owed & !any_protocol_enabled)  is true
+-- specification AG (phase != MRC -> EF phase = FB)  is true
+-- specification AG (EF phase = MRC)  is true
+-- specification AG (fire = TR3b_commit -> ((phase = S3 & record = pending) & ack = yes))  is true   
+-- specification  G ((hold_as = 1 &  X hold_as = 0) -> fire = TR3b_commit)  is true
+-- specification  G ((hold_ro = 1 &  X hold_ro = 0) -> fire = TR3b_commit)  is true
+-- specification  G ((hold_oc = 1 &  X hold_oc = 0) -> fire = TR3b_commit)  is true
+*** This is nuXmv 2.1.0 (compiled on Thu Nov 28 16:15:03 2024)
+*** Copyright (c) 2014-2024, Fondazione Bruno Kessler
+*** For more information on nuXmv see https://nuxmv.fbk.eu
+*** or email to <nuxmv@fbk.eu>.
+*** Please report bugs at Please report bugs to <nusmv-users@fbk.eu>
+*** (click on "Login Anonymously" to access)
+*** Alternatively write to <nuxmv@fbk.eu>.
+
+*** This version of nuXmv is linked to NuSMV 2.7.0.
+*** For more information on NuSMV see <http://nusmv.fbk.eu>
+*** or email to <nusmv-users@fbk.eu>.
+*** Copyright (C) 2010-2024, Fondazione Bruno Kessler
+
+*** This version of nuXmv is linked to the CUDD library version 2.4.1
+*** Copyright (c) 1995-2004, Regents of the University of Colorado
+
+*** This version of nuXmv is linked to the MiniSat SAT solver.
+*** See http://minisat.se/MiniSat.html
+*** Copyright (c) 2003-2006, Niklas Een, Niklas Sorensson
+*** Copyright (c) 2007-2010, Niklas Sorensson
+
+*** This version of nuXmv is linked to MathSAT
+*** Copyright (C) 2009-2019 by Fondazione Bruno Kessler
+*** Copyright (C) 2009-2019 by University of Trento and others
+*** See http://mathsat.fbk.eu
+
+-- specification AG holders <= 1  is true
+-- specification AG ((((phase = S0 | phase = S1) | phase = S2) | phase = S3) -> holders >= 1)  is true
+-- specification AG (fire = TR3b_commit -> receiver_valid)  is true
+-- specification AG ((phase = S0 & switch_needed) -> (en_TR1 | en_TR6))  is false
+-- as demonstrated by the following execution sequence
+Trace Description: CTL Counterexample
+Trace Type: Counterexample
+  -> State: 1.1 <-
+    phase = S0
+    hold_as = 1
+    hold_ro = 0
+    hold_oc = 0
+    valid_as = 1
+    valid_ro = 1
+    valid_oc = 1
+    comms = 1
+    receiver = none
+    record = empty
+    ack = no
+    risk = R0
+    fire = e_fail_RO
+    any_protocol_enabled = FALSE
+    protocol_owed = FALSE
+    any_enabled = TRUE
+    en_e_risk_down = FALSE
+    en_e_risk_up = TRUE
+    en_e_comms_loss = TRUE
+    en_e_fail_OC = TRUE
+    en_e_fail_RO = TRUE
+    en_e_fault_AS = TRUE
+    en_TR7 = FALSE
+    en_TR6 = FALSE
+    en_TR5 = FALSE
+    en_TR4 = FALSE
+    en_TR3b = FALSE
+    en_TR3a = FALSE
+    en_TR2 = FALSE
+    en_TR1 = FALSE
+    next_cand_exists = FALSE
+    next_cand = none
+    next_from_OC = none
+    next_from_RO = none
+    next_from_AS = none
+    fallback_covers = TRUE
+    fallback_context = FALSE
+    receiver_valid = FALSE
+    no_receiver = FALSE
+    preferred_receiver = RO
+    pref_from_OC = RO
+    pref_from_RO = OC
+    pref_from_AS = RO
+    el_OC = TRUE
+    el_RO = TRUE
+    el_AS = FALSE
+    switch_needed = FALSE
+    holder_valid = TRUE
+    oc_valid = TRUE
+    ro_valid = TRUE
+    as_valid = TRUE
+    holder_OC = FALSE
+    holder_RO = FALSE
+    holder_AS = TRUE
+    holders = 1
+    fallback_covers_comms_down = FALSE
+    oc_active = TRUE
+  -> State: 1.2 <-
+    valid_ro = 0
+    fire = e_comms_loss
+    en_e_fail_RO = FALSE
+    preferred_receiver = OC
+    pref_from_OC = none
+    pref_from_AS = OC
+    el_RO = FALSE
+    ro_valid = FALSE
+  -> State: 1.3 <-
+    comms = 0
+    fire = e_fail_OC
+    en_e_comms_loss = FALSE
+    fallback_covers = FALSE
+  -> State: 1.4 <-
+    valid_oc = 0
+    fire = e_fault_AS
+    en_e_fail_OC = FALSE
+    no_receiver = TRUE
+    preferred_receiver = none
+    pref_from_RO = none
+    pref_from_AS = none
+    el_OC = FALSE
+    oc_valid = FALSE
+  -> State: 1.5 <-
+    valid_as = 0
+    fire = e_risk_up
+    protocol_owed = TRUE
+    en_e_fault_AS = FALSE
+    fallback_context = TRUE
+    switch_needed = TRUE
+    holder_valid = FALSE
+    as_valid = FALSE
+-- specification AG !(protocol_owed & !any_protocol_enabled)  is false
+-- as demonstrated by the following execution sequence
+Trace Description: CTL Counterexample
+Trace Type: Counterexample
+  -> State: 2.1 <-
+    phase = S0
+    hold_as = 1
+    hold_ro = 0
+    hold_oc = 0
+    valid_as = 1
+    valid_ro = 1
+    valid_oc = 1
+    comms = 1
+    receiver = none
+    record = empty
+    ack = no
+    risk = R0
+    fire = e_fail_RO
+    any_protocol_enabled = FALSE
+    protocol_owed = FALSE
+    any_enabled = TRUE
+    en_e_risk_down = FALSE
+    en_e_risk_up = TRUE
+    en_e_comms_loss = TRUE
+    en_e_fail_OC = TRUE
+    en_e_fail_RO = TRUE
+    en_e_fault_AS = TRUE
+    en_TR7 = FALSE
+    en_TR6 = FALSE
+    en_TR5 = FALSE
+    en_TR4 = FALSE
+    en_TR3b = FALSE
+    en_TR3a = FALSE
+    en_TR2 = FALSE
+    en_TR1 = FALSE
+    next_cand_exists = FALSE
+    next_cand = none
+    next_from_OC = none
+    next_from_RO = none
+    next_from_AS = none
+    fallback_covers = TRUE
+    fallback_context = FALSE
+    receiver_valid = FALSE
+    no_receiver = FALSE
+    preferred_receiver = RO
+    pref_from_OC = RO
+    pref_from_RO = OC
+    pref_from_AS = RO
+    el_OC = TRUE
+    el_RO = TRUE
+    el_AS = FALSE
+    switch_needed = FALSE
+    holder_valid = TRUE
+    oc_valid = TRUE
+    ro_valid = TRUE
+    as_valid = TRUE
+    holder_OC = FALSE
+    holder_RO = FALSE
+    holder_AS = TRUE
+    holders = 1
+    fallback_covers_comms_down = FALSE
+    oc_active = TRUE
+  -> State: 2.2 <-
+    valid_ro = 0
+    fire = e_comms_loss
+    en_e_fail_RO = FALSE
+    preferred_receiver = OC
+    pref_from_OC = none
+    pref_from_AS = OC
+    el_RO = FALSE
+    ro_valid = FALSE
+  -> State: 2.3 <-
+    comms = 0
+    fire = e_fail_OC
+    en_e_comms_loss = FALSE
+    fallback_covers = FALSE
+  -> State: 2.4 <-
+    valid_oc = 0
+    fire = e_fault_AS
+    en_e_fail_OC = FALSE
+    no_receiver = TRUE
+    preferred_receiver = none
+    pref_from_RO = none
+    pref_from_AS = none
+    el_OC = FALSE
+    oc_valid = FALSE
+  -> State: 2.5 <-
+    valid_as = 0
+    fire = e_risk_up
+    protocol_owed = TRUE
+    en_e_fault_AS = FALSE
+    fallback_context = TRUE
+    switch_needed = TRUE
+    holder_valid = FALSE
+    as_valid = FALSE
+-- specification AG (phase != MRC -> EF phase = FB)  is false
+-- as demonstrated by the following execution sequence
+Trace Description: CTL Counterexample
+Trace Type: Counterexample
+  -> State: 3.1 <-
+    phase = S0
+    hold_as = 1
+    hold_ro = 0
+    hold_oc = 0
+    valid_as = 1
+    valid_ro = 1
+    valid_oc = 1
+    comms = 1
+    receiver = none
+    record = empty
+    ack = no
+    risk = R0
+    fire = e_fail_RO
+    any_protocol_enabled = FALSE
+    protocol_owed = FALSE
+    any_enabled = TRUE
+    en_e_risk_down = FALSE
+    en_e_risk_up = TRUE
+    en_e_comms_loss = TRUE
+    en_e_fail_OC = TRUE
+    en_e_fail_RO = TRUE
+    en_e_fault_AS = TRUE
+    en_TR7 = FALSE
+    en_TR6 = FALSE
+    en_TR5 = FALSE
+    en_TR4 = FALSE
+    en_TR3b = FALSE
+    en_TR3a = FALSE
+    en_TR2 = FALSE
+    en_TR1 = FALSE
+    next_cand_exists = FALSE
+    next_cand = none
+    next_from_OC = none
+    next_from_RO = none
+    next_from_AS = none
+    fallback_covers = TRUE
+    fallback_context = FALSE
+    receiver_valid = FALSE
+    no_receiver = FALSE
+    preferred_receiver = RO
+    pref_from_OC = RO
+    pref_from_RO = OC
+    pref_from_AS = RO
+    el_OC = TRUE
+    el_RO = TRUE
+    el_AS = FALSE
+    switch_needed = FALSE
+    holder_valid = TRUE
+    oc_valid = TRUE
+    ro_valid = TRUE
+    as_valid = TRUE
+    holder_OC = FALSE
+    holder_RO = FALSE
+    holder_AS = TRUE
+    holders = 1
+    fallback_covers_comms_down = FALSE
+    oc_active = TRUE
+  -> State: 3.2 <-
+    valid_ro = 0
+    fire = e_comms_loss
+    en_e_fail_RO = FALSE
+    preferred_receiver = OC
+    pref_from_OC = none
+    pref_from_AS = OC
+    el_RO = FALSE
+    ro_valid = FALSE
+-- specification AG (EF phase = MRC)  is false
+-- as demonstrated by the following execution sequence
+Trace Description: CTL Counterexample
+Trace Type: Counterexample
+  -> State: 4.1 <-
+    phase = S0
+    hold_as = 1
+    hold_ro = 0
+    hold_oc = 0
+    valid_as = 1
+    valid_ro = 1
+    valid_oc = 1
+    comms = 1
+    receiver = none
+    record = empty
+    ack = no
+    risk = R0
+    fire = e_fail_RO
+    any_protocol_enabled = FALSE
+    protocol_owed = FALSE
+    any_enabled = TRUE
+    en_e_risk_down = FALSE
+    en_e_risk_up = TRUE
+    en_e_comms_loss = TRUE
+    en_e_fail_OC = TRUE
+    en_e_fail_RO = TRUE
+    en_e_fault_AS = TRUE
+    en_TR7 = FALSE
+    en_TR6 = FALSE
+    en_TR5 = FALSE
+    en_TR4 = FALSE
+    en_TR3b = FALSE
+    en_TR3a = FALSE
+    en_TR2 = FALSE
+    en_TR1 = FALSE
+    next_cand_exists = FALSE
+    next_cand = none
+    next_from_OC = none
+    next_from_RO = none
+    next_from_AS = none
+    fallback_covers = TRUE
+    fallback_context = FALSE
+    receiver_valid = FALSE
+    no_receiver = FALSE
+    preferred_receiver = RO
+    pref_from_OC = RO
+    pref_from_RO = OC
+    pref_from_AS = RO
+    el_OC = TRUE
+    el_RO = TRUE
+    el_AS = FALSE
+    switch_needed = FALSE
+    holder_valid = TRUE
+    oc_valid = TRUE
+    ro_valid = TRUE
+    as_valid = TRUE
+    holder_OC = FALSE
+    holder_RO = FALSE
+    holder_AS = TRUE
+    holders = 1
+    fallback_covers_comms_down = FALSE
+    oc_active = TRUE
+  -> State: 4.2 <-
+    valid_ro = 0
+    fire = e_comms_loss
+    en_e_fail_RO = FALSE
+    preferred_receiver = OC
+    pref_from_OC = none
+    pref_from_AS = OC
+    el_RO = FALSE
+    ro_valid = FALSE
+-- specification AG (fire = TR3b_commit -> ((phase = S3 & record = pending) & ack = yes))  is true   
+-- specification  G ((hold_as = 1 &  X hold_as = 0) -> fire = TR3b_commit)  is true
+-- specification  G ((hold_ro = 1 &  X hold_ro = 0) -> fire = TR3b_commit)  is true
+-- specification  G ((hold_oc = 1 &  X hold_oc = 0) -> fire = TR3b_commit)  is true
+*** This is nuXmv 2.1.0 (compiled on Thu Nov 28 16:15:03 2024)
+*** Copyright (c) 2014-2024, Fondazione Bruno Kessler
+*** For more information on nuXmv see https://nuxmv.fbk.eu
+*** or email to <nuxmv@fbk.eu>.
+*** Please report bugs at Please report bugs to <nusmv-users@fbk.eu>
+*** (click on "Login Anonymously" to access)
+*** Alternatively write to <nuxmv@fbk.eu>.
+
+*** This version of nuXmv is linked to NuSMV 2.7.0.
+*** For more information on NuSMV see <http://nusmv.fbk.eu>
+*** or email to <nusmv-users@fbk.eu>.
+*** Copyright (C) 2010-2024, Fondazione Bruno Kessler
+
+*** This version of nuXmv is linked to the CUDD library version 2.4.1
+*** Copyright (c) 1995-2004, Regents of the University of Colorado
+
+*** This version of nuXmv is linked to the MiniSat SAT solver.
+*** See http://minisat.se/MiniSat.html
+*** Copyright (c) 2003-2006, Niklas Een, Niklas Sorensson
+*** Copyright (c) 2007-2010, Niklas Sorensson
+
+*** This version of nuXmv is linked to MathSAT
+*** Copyright (C) 2009-2019 by Fondazione Bruno Kessler
+*** Copyright (C) 2009-2019 by University of Trento and others
+*** See http://mathsat.fbk.eu
+
+-- specification AG holders <= 1  is true
+-- specification AG ((((phase = S0 | phase = S1) | phase = S2) | phase = S3) -> holders >= 1)  is true
+-- specification AG (fire = TR3b_commit -> receiver_valid)  is true
+-- specification AG ((phase = S0 & switch_needed) -> (en_TR1 | en_TR6))  is false
+-- as demonstrated by the following execution sequence
+Trace Description: CTL Counterexample
+Trace Type: Counterexample
+  -> State: 1.1 <-
+    phase = S0
+    hold_as = 1
+    hold_ro = 0
+    hold_oc = 0
+    valid_as = 1
+    valid_ro = 1
+    valid_oc = 1
+    comms = 1
+    receiver = none
+    record = empty
+    ack = no
+    risk = R0
+    fire = e_fail_RO
+    any_protocol_enabled = FALSE
+    protocol_owed = FALSE
+    any_enabled = TRUE
+    en_e_risk_down = FALSE
+    en_e_risk_up = TRUE
+    en_e_comms_loss = TRUE
+    en_e_fail_OC = TRUE
+    en_e_fail_RO = TRUE
+    en_e_fault_AS = TRUE
+    en_TR7 = FALSE
+    en_TR6 = FALSE
+    en_TR5 = FALSE
+    en_TR4 = FALSE
+    en_TR3b = FALSE
+    en_TR3a = FALSE
+    en_TR2 = FALSE
+    en_TR1 = FALSE
+    next_cand_exists = FALSE
+    next_cand = none
+    next_from_OC = none
+    next_from_RO = none
+    next_from_AS = none
+    fallback_covers = TRUE
+    fallback_context = FALSE
+    receiver_valid = FALSE
+    no_receiver = FALSE
+    preferred_receiver = RO
+    pref_from_OC = RO
+    pref_from_RO = none
+    pref_from_AS = RO
+    el_OC = FALSE
+    el_RO = TRUE
+    el_AS = FALSE
+    switch_needed = FALSE
+    holder_valid = TRUE
+    oc_valid = TRUE
+    ro_valid = TRUE
+    as_valid = TRUE
+    holder_OC = FALSE
+    holder_RO = FALSE
+    holder_AS = TRUE
+    holders = 1
+    fallback_covers_comms_down = FALSE
+    oc_active = FALSE
+  -> State: 1.2 <-
+    valid_ro = 0
+    fire = e_comms_loss
+    en_e_fail_RO = FALSE
+    no_receiver = TRUE
+    preferred_receiver = none
+    pref_from_OC = none
+    pref_from_AS = none
+    el_RO = FALSE
+    ro_valid = FALSE
+  -> State: 1.3 <-
+    comms = 0
+    fire = e_fault_AS
+    en_e_comms_loss = FALSE
+    fallback_covers = FALSE
+  -> State: 1.4 <-
+    valid_as = 0
+    fire = e_fail_OC
+    protocol_owed = TRUE
+    en_e_fault_AS = FALSE
+    fallback_context = TRUE
+    switch_needed = TRUE
+    holder_valid = FALSE
+    as_valid = FALSE
+-- specification AG !(protocol_owed & !any_protocol_enabled)  is false
+-- as demonstrated by the following execution sequence
+Trace Description: CTL Counterexample
+Trace Type: Counterexample
+  -> State: 2.1 <-
+    phase = S0
+    hold_as = 1
+    hold_ro = 0
+    hold_oc = 0
+    valid_as = 1
+    valid_ro = 1
+    valid_oc = 1
+    comms = 1
+    receiver = none
+    record = empty
+    ack = no
+    risk = R0
+    fire = e_fail_RO
+    any_protocol_enabled = FALSE
+    protocol_owed = FALSE
+    any_enabled = TRUE
+    en_e_risk_down = FALSE
+    en_e_risk_up = TRUE
+    en_e_comms_loss = TRUE
+    en_e_fail_OC = TRUE
+    en_e_fail_RO = TRUE
+    en_e_fault_AS = TRUE
+    en_TR7 = FALSE
+    en_TR6 = FALSE
+    en_TR5 = FALSE
+    en_TR4 = FALSE
+    en_TR3b = FALSE
+    en_TR3a = FALSE
+    en_TR2 = FALSE
+    en_TR1 = FALSE
+    next_cand_exists = FALSE
+    next_cand = none
+    next_from_OC = none
+    next_from_RO = none
+    next_from_AS = none
+    fallback_covers = TRUE
+    fallback_context = FALSE
+    receiver_valid = FALSE
+    no_receiver = FALSE
+    preferred_receiver = RO
+    pref_from_OC = RO
+    pref_from_RO = none
+    pref_from_AS = RO
+    el_OC = FALSE
+    el_RO = TRUE
+    el_AS = FALSE
+    switch_needed = FALSE
+    holder_valid = TRUE
+    oc_valid = TRUE
+    ro_valid = TRUE
+    as_valid = TRUE
+    holder_OC = FALSE
+    holder_RO = FALSE
+    holder_AS = TRUE
+    holders = 1
+    fallback_covers_comms_down = FALSE
+    oc_active = FALSE
+  -> State: 2.2 <-
+    valid_ro = 0
+    fire = e_comms_loss
+    en_e_fail_RO = FALSE
+    no_receiver = TRUE
+    preferred_receiver = none
+    pref_from_OC = none
+    pref_from_AS = none
+    el_RO = FALSE
+    ro_valid = FALSE
+  -> State: 2.3 <-
+    comms = 0
+    fire = e_fault_AS
+    en_e_comms_loss = FALSE
+    fallback_covers = FALSE
+  -> State: 2.4 <-
+    valid_as = 0
+    fire = e_fail_OC
+    protocol_owed = TRUE
+    en_e_fault_AS = FALSE
+    fallback_context = TRUE
+    switch_needed = TRUE
+    holder_valid = FALSE
+    as_valid = FALSE
+-- specification AG (phase != MRC -> EF phase = FB)  is false
+-- as demonstrated by the following execution sequence
+Trace Description: CTL Counterexample
+Trace Type: Counterexample
+  -> State: 3.1 <-
+    phase = S0
+    hold_as = 1
+    hold_ro = 0
+    hold_oc = 0
+    valid_as = 1
+    valid_ro = 1
+    valid_oc = 1
+    comms = 1
+    receiver = none
+    record = empty
+    ack = no
+    risk = R0
+    fire = e_fail_RO
+    any_protocol_enabled = FALSE
+    protocol_owed = FALSE
+    any_enabled = TRUE
+    en_e_risk_down = FALSE
+    en_e_risk_up = TRUE
+    en_e_comms_loss = TRUE
+    en_e_fail_OC = TRUE
+    en_e_fail_RO = TRUE
+    en_e_fault_AS = TRUE
+    en_TR7 = FALSE
+    en_TR6 = FALSE
+    en_TR5 = FALSE
+    en_TR4 = FALSE
+    en_TR3b = FALSE
+    en_TR3a = FALSE
+    en_TR2 = FALSE
+    en_TR1 = FALSE
+    next_cand_exists = FALSE
+    next_cand = none
+    next_from_OC = none
+    next_from_RO = none
+    next_from_AS = none
+    fallback_covers = TRUE
+    fallback_context = FALSE
+    receiver_valid = FALSE
+    no_receiver = FALSE
+    preferred_receiver = RO
+    pref_from_OC = RO
+    pref_from_RO = none
+    pref_from_AS = RO
+    el_OC = FALSE
+    el_RO = TRUE
+    el_AS = FALSE
+    switch_needed = FALSE
+    holder_valid = TRUE
+    oc_valid = TRUE
+    ro_valid = TRUE
+    as_valid = TRUE
+    holder_OC = FALSE
+    holder_RO = FALSE
+    holder_AS = TRUE
+    holders = 1
+    fallback_covers_comms_down = FALSE
+    oc_active = FALSE
+  -> State: 3.2 <-
+    valid_ro = 0
+    fire = e_comms_loss
+    en_e_fail_RO = FALSE
+    no_receiver = TRUE
+    preferred_receiver = none
+    pref_from_OC = none
+    pref_from_AS = none
+    el_RO = FALSE
+    ro_valid = FALSE
+-- specification AG (EF phase = MRC)  is false
+-- as demonstrated by the following execution sequence
+Trace Description: CTL Counterexample
+Trace Type: Counterexample
+  -> State: 4.1 <-
+    phase = S0
+    hold_as = 1
+    hold_ro = 0
+    hold_oc = 0
+    valid_as = 1
+    valid_ro = 1
+    valid_oc = 1
+    comms = 1
+    receiver = none
+    record = empty
+    ack = no
+    risk = R0
+    fire = e_fail_RO
+    any_protocol_enabled = FALSE
+    protocol_owed = FALSE
+    any_enabled = TRUE
+    en_e_risk_down = FALSE
+    en_e_risk_up = TRUE
+    en_e_comms_loss = TRUE
+    en_e_fail_OC = TRUE
+    en_e_fail_RO = TRUE
+    en_e_fault_AS = TRUE
+    en_TR7 = FALSE
+    en_TR6 = FALSE
+    en_TR5 = FALSE
+    en_TR4 = FALSE
+    en_TR3b = FALSE
+    en_TR3a = FALSE
+    en_TR2 = FALSE
+    en_TR1 = FALSE
+    next_cand_exists = FALSE
+    next_cand = none
+    next_from_OC = none
+    next_from_RO = none
+    next_from_AS = none
+    fallback_covers = TRUE
+    fallback_context = FALSE
+    receiver_valid = FALSE
+    no_receiver = FALSE
+    preferred_receiver = RO
+    pref_from_OC = RO
+    pref_from_RO = none
+    pref_from_AS = RO
+    el_OC = FALSE
+    el_RO = TRUE
+    el_AS = FALSE
+    switch_needed = FALSE
+    holder_valid = TRUE
+    oc_valid = TRUE
+    ro_valid = TRUE
+    as_valid = TRUE
+    holder_OC = FALSE
+    holder_RO = FALSE
+    holder_AS = TRUE
+    holders = 1
+    fallback_covers_comms_down = FALSE
+    oc_active = FALSE
+  -> State: 4.2 <-
+    valid_ro = 0
+    fire = e_comms_loss
+    en_e_fail_RO = FALSE
+    no_receiver = TRUE
+    preferred_receiver = none
+    pref_from_OC = none
+    pref_from_AS = none
+    el_RO = FALSE
+    ro_valid = FALSE
+-- specification AG (fire = TR3b_commit -> ((phase = S3 & record = pending) & ack = yes))  is true   
+-- specification  G ((hold_as = 1 &  X hold_as = 0) -> fire = TR3b_commit)  is true
+-- specification  G ((hold_ro = 1 &  X hold_ro = 0) -> fire = TR3b_commit)  is true
+-- specification  G ((hold_oc = 1 &  X hold_oc = 0) -> fire = TR3b_commit)  is true-- Please paste the four terminal output logs provided by the user below this line --
